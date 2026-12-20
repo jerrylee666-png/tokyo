@@ -1244,7 +1244,7 @@
     $('jumpTodayBtn').addEventListener('click', () => {
       showTab('tab-itinerary'); state.day = todayDay || 1; state.openMap = {}; renderItinerary(); window.scrollTo({ top: 0 });
     });
-    // 手機左右滑動手勢切換第 1–6 天（循環切換，向右／向左滑皆順暢）
+    // 手機左右滑動手勢切換第 1–6 天（向左滑＝下一天，向右滑＝上一天，循環切換）
     let touchStartX = 0, touchStartY = 0;
     const itSec = $('tab-itinerary');
     itSec.addEventListener('touchstart', (e) => {
@@ -1258,7 +1258,7 @@
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
         const total = ITINERARY_DATA.length;
-        state.day = dx > 0 ? (state.day % total) + 1 : ((state.day - 2 + total) % total) + 1;
+        state.day = dx < 0 ? (state.day % total) + 1 : ((state.day - 2 + total) % total) + 1;
         state.openMap = {};
         renderItinerary();
         window.scrollTo({ top: 0 });
