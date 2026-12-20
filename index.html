@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>東京・富士山深度自由行 2027</title>
-  <meta name="theme-color" content="#FFFDF8">
+  <meta name="theme-color" content="#FFFDF5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,11 +19,13 @@
     tailwind.config = {
       theme: { extend: {
         colors: {
-          ink: '#2D3142',
-          vermilion: '#FF6B6B',
-          paper: '#FFFDF8',
-          cream: '#FFF6EC',
-          line: '#F0E4D7'
+          ink: '#262338',
+          vermilion: '#FF5E7E',
+          paper: '#FFFDF5',
+          cream: '#FFF4CC',
+          line: '#F4C87A',
+          sky: '#4EA8DE',
+          mint: '#2EC4B6'
         },
         fontFamily: {
           sans: ['"Noto Sans TC"', '"Zen Maru Gothic"', '"Microsoft JhengHei"', '"PingFang TC"', 'system-ui', 'sans-serif'],
@@ -42,22 +44,32 @@
     body {
       padding-top: env(safe-area-inset-top, 0px);
       -webkit-tap-highlight-color: transparent;
-      background-color: #FFFDF8;
-      background-image: radial-gradient(#F3E5D8 1.2px, transparent 1.2px);
-      background-size: 22px 22px;
+      background-color: #FFFDF5;
+      background-image:
+        radial-gradient(#FFD6E0 1.8px, transparent 1.8px),
+        radial-gradient(#CBEBFF 1.8px, transparent 1.8px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .main-pad { padding-bottom: calc(7rem + var(--safe-b)); }
     .nav-safe { padding-bottom: var(--safe-b); }
-    .tap { min-height: 46px; }
-    :focus-visible { outline: 3px solid #FF6B6B; outline-offset: 2px; }
+    .tap {
+      min-height: 46px;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+    .tap:active { transform: translateY(2px) scale(0.98); }
+    :focus-visible { outline: 3px solid #FF5E7E; outline-offset: 2px; }
     .detail-body[hidden], .fold-panel[hidden] { display: none; }
+    /* 童趣繪本積木風卡片：圓潤粗邊框＋立體積木陰影 */
     .paper-card {
       background: #FFFFFF;
-      border: 2px solid #F0E4D7;
-      box-shadow: 0 6px 18px -4px rgba(210, 175, 145, 0.18);
+      border: 2.5px solid #F4C87A;
+      box-shadow: 0 5px 0 #F4D7A1, 0 10px 20px -6px rgba(255, 140, 105, 0.14);
     }
+    .dayBtn { box-shadow: 0 3px 0 #F4D7A1; }
+    .dayBtn[aria-selected="true"] { box-shadow: 0 3px 0 #D93D60; }
     /* 隱藏 Netlify Drop 等第三方自動注入的浮動徽章（白名單以外的頂層節點一律隱藏） */
     html > *:not(head):not(body),
     body > *:not(header):not(nav):not(main):not(#hotelFab):not(#driverModal):not(#phraseModal):not(#toast):not(script):not(style),
@@ -83,8 +95,8 @@
   <header class="sticky top-0 md:static z-40 bg-paper/95 backdrop-blur border-b-2 border-line">
     <div class="max-w-3xl mx-auto px-4 md:px-6 pt-2.5 md:pt-4 pb-2 md:pb-3 flex items-center justify-between gap-3">
       <div>
-        <p class="hidden md:inline-flex items-center gap-1.5 text-xs md:text-sm tracking-[0.18em] text-vermilion font-black bg-rose-50 border border-rose-200 px-3 py-0.5 rounded-full">🌸 TOKYO × FUJI 2027</p>
-        <h1 class="text-xl md:text-3xl font-black leading-tight text-ink md:mt-1">東京・富士山自由行</h1>
+        <p class="hidden md:inline-flex items-center gap-1.5 text-xs md:text-sm tracking-[0.15em] text-vermilion font-black bg-rose-50 border-2 border-rose-200 px-3.5 py-0.5 rounded-full shadow-sm">🎈 TOKYO × FUJI 2027 🗻</p>
+        <h1 class="text-xl md:text-3xl font-black leading-tight text-ink md:mt-1 flex items-center gap-1.5"><span>🗻</span><span>東京・富士山自由行</span></h1>
         <p class="hidden md:block text-xs md:text-base font-bold text-slate-500 mt-0.5">2027/01/29 – 02/03 ・ 6 天 5 夜家庭之旅</p>
       </div>
       <div class="flex flex-col items-end gap-1.5 shrink-0">
@@ -942,12 +954,12 @@
      行程渲染（手機版只給重點，詳細敘述使用摺疊功能）
      ===================================================================== */
   const CAT_STYLE = {
-    '美食': 'bg-rose-100 text-rose-700 border border-rose-200',
-    '景點': 'bg-sky-100 text-sky-700 border border-sky-200',
-    '購物': 'bg-amber-100 text-amber-800 border border-amber-200',
-    '住宿': 'bg-violet-100 text-violet-700 border border-violet-200',
-    '交通': 'bg-emerald-100 text-emerald-700 border border-emerald-200',
-    '機場': 'bg-slate-100 text-slate-700 border border-slate-200'
+    '美食': 'bg-rose-100 text-rose-700 border-2 border-rose-300',
+    '景點': 'bg-sky-100 text-sky-700 border-2 border-sky-300',
+    '購物': 'bg-amber-100 text-amber-800 border-2 border-amber-300',
+    '住宿': 'bg-violet-100 text-violet-700 border-2 border-violet-300',
+    '交通': 'bg-emerald-100 text-emerald-700 border-2 border-emerald-300',
+    '機場': 'bg-indigo-100 text-indigo-700 border-2 border-indigo-300'
   };
 
   function renderDaySelector() {
