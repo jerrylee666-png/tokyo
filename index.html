@@ -72,7 +72,7 @@
     .dayBtn[aria-selected="true"] { box-shadow: 0 3px 0 #D93D60; }
     /* 隱藏 Netlify Drop 等第三方自動注入的浮動徽章（白名單以外的頂層節點一律隱藏） */
     html > *:not(head):not(body),
-    body > *:not(header):not(nav):not(main):not(#hotelFab):not(#driverModal):not(#phraseModal):not(#toast):not(script):not(style),
+    body > *:not(header):not(nav):not(main):not(#hotelFab):not(#driverModal):not(#phraseModal):not(#sbuxModal):not(#toast):not(script):not(style),
     a[href*="netlify" i],
     [id*="netlify" i],
     [class*="netlify" i],
@@ -239,16 +239,41 @@
     <section id="tab-sos" class="tab-page hidden px-4 md:px-6 pt-5 space-y-5" aria-label="日語小卡與緊急資訊">
       <!-- 旅行・購物・餐廳・交通實用日語手指小卡 -->
       <div id="phraseSectionCard" class="paper-card rounded-3xl overflow-hidden">
-        <div class="px-4 py-3.5 md:px-6 md:py-4 bg-cream/70 border-b-2 border-line flex items-center justify-between gap-2">
+        <div class="px-4 py-3.5 md:px-6 md:py-4 bg-cream/70 border-b-2 border-line flex items-center justify-between gap-2 flex-wrap">
           <div class="min-w-0">
             <h2 class="font-black text-lg md:text-2xl text-ink">🗣️ 旅行實用日語小卡</h2>
             <p class="text-xs md:text-sm font-bold text-slate-500 mt-0.5">點左側文字或「🔍 放大」出示給店員看；點「🔊 發音」直接朗讀</p>
           </div>
-          <span id="phraseCountBadge" class="shrink-0 text-xs md:text-sm font-extrabold px-3 py-1 rounded-full bg-white border border-line text-vermilion">🍽️ 餐廳 (8)</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="jumpSbuxBtn" type="button" class="px-3 py-1 rounded-full bg-[#00704A] text-white text-xs md:text-sm font-extrabold shadow-sm hover:opacity-90">☕ 星巴克圖卡</button>
+            <span id="phraseCountBadge" class="text-xs md:text-sm font-extrabold px-3 py-1 rounded-full bg-white border border-line text-vermilion">🍽️ 餐廳 (8)</span>
+          </div>
         </div>
         <div id="phraseWrap" class="p-3.5 md:p-6 space-y-3.5">
           <div id="phraseCatTabs" class="grid grid-cols-5 gap-1.5 md:gap-2.5" role="tablist" aria-label="日語小卡分類"></div>
           <div id="phraseList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- ☕ 日本星巴克冬季特製點餐圖卡 -->
+      <div id="starbucksSectionCard" class="paper-card rounded-3xl overflow-hidden border-[#00704A]/40">
+        <div class="px-4 py-3.5 md:px-6 md:py-4 bg-[#00704A] text-white border-b-2 border-[#00583A] flex items-center justify-between gap-2 flex-wrap">
+          <div class="min-w-0">
+            <p class="text-[11px] md:text-xs font-extrabold tracking-widest uppercase text-emerald-200">STARBUCKS JAPAN ・ WINTER CUSTOM</p>
+            <h2 class="font-black text-lg md:text-2xl leading-snug">☕ 日本星巴克冬季特製圖卡</h2>
+            <p class="text-xs md:text-sm font-bold text-emerald-100 mt-0.5">3 款冬天必點暖心客製熱飲，點圖卡放大直接出示給店員！</p>
+          </div>
+          <span class="shrink-0 text-xs md:text-sm font-black px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white">❄️ 冬季推薦 3 選</span>
+        </div>
+        <div class="p-3.5 md:p-6 space-y-4 bg-gradient-to-b from-emerald-50/40 to-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-cream/70 border-2 border-line px-3.5 py-2.5">
+            <div class="flex items-center gap-1.5 flex-wrap" id="sbuxSizeBtns" role="group" aria-label="選擇杯型"></div>
+            <div class="flex items-center gap-1.5" id="sbuxModeBtns" role="group" aria-label="內用或外帶"></div>
+          </div>
+          <div id="sbuxCardList" class="space-y-4"></div>
+          <p class="text-xs md:text-sm font-bold text-slate-500 bg-emerald-50/80 border border-emerald-200 rounded-2xl px-3.5 py-2.5 leading-relaxed">
+            💡 <strong>行程順路門市</strong>：晴空街道 Solamachi（1F / 6F）、東京車站、池袋太陽城、成田機場 T2 均有門市；日本外帶稅率 8%、內用 10%，小朋友另可點低溫不燙口的「キッズ ココア（兒童熱可可）」。
+          </p>
         </div>
       </div>
 
@@ -355,6 +380,50 @@
         <div class="grid grid-cols-2 gap-3">
           <button id="phrModalCopy" type="button" class="tap rounded-2xl border-2 border-line bg-white font-extrabold text-base md:text-lg">📋 複製日文</button>
           <button id="phrModalDone" type="button" class="tap rounded-2xl bg-ink text-white font-extrabold text-base md:text-lg">✓ 完成關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全螢幕日本星巴克點餐圖卡（出示給店員看） -->
+  <div id="sbuxModal" class="fixed inset-0 z-50 hidden bg-paper overflow-y-auto font-sans" role="dialog" aria-modal="true" aria-label="日本星巴克點餐大字卡">
+    <div class="max-w-xl md:max-w-2xl mx-auto min-h-full px-5 py-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00704A] text-white font-black text-sm md:text-base shadow-sm">☕ STARBUCKS 點餐卡（Order Card）</span>
+        <button id="sbuxModalClose" type="button" aria-label="關閉" class="w-12 h-12 rounded-full bg-white border-2 border-line text-2xl font-black leading-none shadow-sm">×</button>
+      </div>
+      <div class="paper-card rounded-3xl p-4 text-center space-y-1 bg-emerald-50/70 border-[#00704A]/40">
+        <p class="text-lg md:text-xl font-black text-ink">すみません、こちらをお願いします。</p>
+        <p class="text-xs md:text-sm font-bold text-slate-600">不好意思，麻煩幫我點這一杯。</p>
+      </div>
+      <div class="paper-card rounded-3xl p-5 md:p-7 border-2 border-[#00704A] space-y-4">
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <div id="sbuxModalSvg" class="w-28 h-32 shrink-0 flex items-center justify-center rounded-2xl bg-cream/60 border border-line p-2"></div>
+          <div class="text-center sm:text-left min-w-0 flex-1 space-y-1.5">
+            <div id="sbuxModalMeta" class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5"></div>
+            <p id="sbuxModalJaName" class="font-sans font-black text-2xl md:text-4xl leading-snug text-ink break-words"></p>
+            <p id="sbuxModalZhName" class="font-sans font-extrabold text-base md:text-lg text-[#00704A]"></p>
+          </div>
+        </div>
+        <hr class="border-t-2 border-dashed border-line">
+        <div class="space-y-2">
+          <p class="text-xs md:text-sm font-black tracking-wider text-slate-500">カスタマイズ（客製化明細）</p>
+          <ul id="sbuxModalCustoms" class="space-y-2"></ul>
+        </div>
+        <div class="rounded-2xl bg-cream/70 border border-line p-3.5 space-y-1.5">
+          <p class="text-xs font-extrabold text-slate-500">🇯🇵 完整點餐日文</p>
+          <p id="sbuxModalFullJa" class="font-sans font-black text-base md:text-xl text-ink leading-relaxed break-words"></p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-1.5 flex-wrap" id="sbuxModalSizeBtns"></div>
+          <div class="flex items-center gap-1.5" id="sbuxModalModeBtns"></div>
+        </div>
+      </div>
+      <div class="mt-auto grid gap-3">
+        <button id="sbuxModalSpeak" type="button" class="tap py-4 rounded-2xl bg-[#00704A] hover:bg-[#00583A] text-white font-black text-lg md:text-xl shadow-sm flex items-center justify-center gap-2">🔊 播放日語點餐（給店員聽）</button>
+        <div class="grid grid-cols-2 gap-3">
+          <button id="sbuxModalCopy" type="button" class="tap rounded-2xl border-2 border-line bg-white font-extrabold text-base md:text-lg">📋 複製點餐日文</button>
+          <button id="sbuxModalDone" type="button" class="tap rounded-2xl bg-ink text-white font-extrabold text-base md:text-lg">✓ 完成關閉</button>
         </div>
       </div>
     </div>
@@ -838,6 +907,119 @@
     { cat: 'sos', catName: '🚨 就醫求助', tag: '藥妝店詢問指定藥品', ja: 'すみません、この薬はありますか？', ro: 'Sumimasen, kono kusuri wa arimasu ka?', zh: '不好意思，請問有這種藥嗎？（出示手機照片）' }
   ];
   const PHRASES = PHRASE_CARDS_DATA.map((p) => [p.ja, p.zh]);
+
+  /* ☕ 日本星巴克冬季特製熱飲菜單圖卡（常設基底，1–2 月全門市皆可點） */
+  const STARBUCKS_SIZES = [
+    { id: 'short', label: 'Short S', ja: 'ショートサイズ', delta: -40 },
+    { id: 'tall', label: 'Tall M', ja: 'トールサイズ', delta: 0 },
+    { id: 'grande', label: 'Grande L', ja: 'グランデサイズ', delta: 55 }
+  ];
+  const STARBUCKS_MODES = [
+    { id: 'togo', label: '🛍️ 外帶 8%', ja: 'お持ち帰り', spoken: '持ち帰りで' },
+    { id: 'dinein', label: '🪑 內用 10%', ja: '店内利用', spoken: '店内で' }
+  ];
+  const STARBUCKS_WINTER_MENU = [
+    {
+      id: 'matcha',
+      badge: '🏆 冬季人氣 No.1・¥0 免費客製',
+      badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+      zhTitle: '極濃白巧抹茶那堤',
+      jaBase: '抹茶 ティー ラテ',
+      tempJa: 'ホット',
+      tallPrice: 520,
+      extraCost: 0,
+      extraLabel: '客製免費 ¥0',
+      desc: '日本星巴克熱抹茶預設一半水一半奶！改成全鮮奶＋白摩卡糖漿＋抹茶粉加量，濃郁醇厚不甜膩，冷天喝一口立刻暖起來。',
+      tip: '想喝大人苦甜風味可再說「シロップ少なめ（糖漿減半）」。',
+      customs: [
+        { ja: 'オールミルク（ゼンブミルク）', zh: '改全鮮奶不加水', price: '免費' },
+        { ja: 'ホワイトモカシロップに変更', zh: '換白摩卡糖漿', price: '免費' },
+        { ja: '抹茶パウダー多め', zh: '抹茶粉加量', price: '免費' }
+      ],
+      palette: { bg: '#ECFDF5', top: '#4F8A4B', mid: '#78B867', bot: '#FFF5E1', whip: false, drizzle: '', dust: '#276749', accent: '#10B981', emoji: '🍵' }
+    },
+    {
+      id: 'hojicha',
+      badge: '🇯🇵 日本限定常駐・台灣喝不到',
+      badgeCls: 'bg-amber-100 text-amber-900 border-amber-300',
+      zhTitle: '融化焦糖焙茶紅茶那堤',
+      jaBase: 'ほうじ茶 ＆ クラシックティー ラテ',
+      tempJa: 'ホット',
+      tallPrice: 585,
+      extraCost: 55,
+      extraLabel: '客製 +¥55',
+      desc: '日本星巴克超人氣限定茶飲！基底本身就有焙茶＋紅茶＋鮮奶油白巧奶香，升級蓬鬆鮮奶油、金黃焦糖醬與加燙，像液態焦糖焙茶布丁。',
+      tip: '想要更低糖清爽可直接點原味加「キャラメルソース追加（免費）」。',
+      customs: [
+        { ja: 'ホイップクリーム追加', zh: '加蓬鬆鮮奶油', price: '+¥55' },
+        { ja: 'キャラメルソース追加', zh: '淋金黃焦糖醬', price: '免費' },
+        { ja: 'エクストラホット', zh: '溫度加燙更暖手', price: '免費' }
+      ],
+      palette: { bg: '#FFFBEB', top: '#B46936', mid: '#D4945A', bot: '#FFF2DA', whip: true, drizzle: '#D97706', dust: '', accent: '#D97706', emoji: '🍂' }
+    },
+    {
+      id: 'whitecocoa',
+      badge: '❄️ 隱藏菜單・親子大人皆愛',
+      badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
+      zhTitle: '雪融白巧克力濃厚熱可可',
+      jaBase: 'ココア',
+      tempJa: 'ホット',
+      tallPrice: 510,
+      extraCost: 55,
+      extraLabel: '客製 +¥55',
+      desc: '熱可可把巧克力糖漿免費換成白摩卡糖漿，秒變日本隱藏菜單「白巧克力熱飲」！再升級鮮奶＋鮮奶油 1:1 濃厚口感，滑順像融化生巧。',
+      tip: '無咖啡因概念（微量可可鹼），小朋友也可點「キッズ ココア（兒童溫熱可可）」。',
+      customs: [
+        { ja: 'ホワイトモカシロップに変更', zh: '換白摩卡糖漿（隱藏白巧）', price: '免費' },
+        { ja: 'ブレべミルクに変更', zh: '換鮮奶油＋鮮奶 1:1 濃厚奶', price: '+¥55' },
+        { ja: 'チョコレートソース追加', zh: '鮮奶油上淋濃郁巧克力醬', price: '免費' }
+      ],
+      palette: { bg: '#FFF5F7', top: '#F4DFC4', mid: '#FBEBD4', bot: '#FFF7EB', whip: true, drizzle: '#5C3317', dust: '#7C4A27', accent: '#E11D48', emoji: '🍫' }
+    }
+  ];
+
+  function buildSbuxCupSvg(p, uid) {
+    const gId = `sbuxGrad_${uid}`;
+    const cId = `sbuxClip_${uid}`;
+    return `<svg viewBox="0 0 110 128" class="w-full h-full drop-shadow-sm" aria-hidden="true">
+      <defs>
+        <linearGradient id="${gId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${p.top}"/>
+          <stop offset="68%" stop-color="${p.mid}"/>
+          <stop offset="100%" stop-color="${p.bot}"/>
+        </linearGradient>
+        <clipPath id="${cId}">
+          <path d="M25 42 L85 42 L77 115 Q76 120 71 120 L39 120 Q34 120 33 115 Z"/>
+        </clipPath>
+      </defs>
+      <!-- 熱氣小波浪 -->
+      <path d="M40 16 Q36 11 40 6 M55 14 Q51 9 55 4 M70 16 Q66 11 70 6" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+      <!-- 鮮奶油或綿密奶泡頂 -->
+      ${p.whip
+        ? `<path d="M27 42 C27 28 38 22 46 25 C50 16 62 16 65 25 C73 23 83 29 83 42 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+           ${p.drizzle ? `<path d="M35 34 Q46 25 55 31 T75 34 M42 26 Q55 21 67 27" fill="none" stroke="${p.drizzle}" stroke-width="2.8" stroke-linecap="round"/>` : ''}`
+        : `<ellipse cx="55" cy="40" rx="28" ry="8" fill="#FFFDF8" stroke="#E2E8F0" stroke-width="2"/>`}
+      ${p.dust ? `<circle cx="45" cy="36" r="1.8" fill="${p.dust}"/><circle cx="55" cy="33" r="2" fill="${p.dust}"/><circle cx="64" cy="36" r="1.7" fill="${p.dust}"/><circle cx="51" cy="38" r="1.4" fill="${p.dust}"/><circle cx="60" cy="38" r="1.4" fill="${p.dust}"/>` : ''}
+      <!-- 飲品分層杯身 -->
+      <g clip-path="url(#${cId})">
+        <rect x="20" y="40" width="70" height="82" fill="url(#${gId})"/>
+        <ellipse cx="55" cy="112" rx="26" ry="8" fill="${p.bot}" opacity="0.65"/>
+        <!-- 星巴克經典綠隔熱杯套 -->
+        <rect x="20" y="64" width="70" height="34" fill="#00704A"/>
+        <rect x="20" y="64" width="70" height="3" fill="#00583A" opacity="0.5"/>
+        <rect x="20" y="95" width="70" height="3" fill="#00583A" opacity="0.5"/>
+      </g>
+      <!-- 杯身外框與杯緣 -->
+      <path d="M25 42 L85 42 L77 115 Q76 120 71 120 L39 120 Q34 120 33 115 Z" fill="none" stroke="#262338" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="21" y="38" width="68" height="7" rx="3.5" fill="#FFFFFF" stroke="#262338" stroke-width="2.3"/>
+      <!-- 中央品牌感圓徽章 -->
+      <circle cx="55" cy="81" r="12" fill="#FFFFFF" stroke="#00583A" stroke-width="2"/>
+      <text x="55" y="86" text-anchor="middle" font-size="13">${p.emoji}</text>
+      <!-- 冬日雪花點綴 -->
+      <text x="89" y="30" font-size="11">❄️</text>
+      <text x="12" y="62" font-size="10">✨</text>
+    </svg>`;
+  }
 
   const PEOPLE = ['Jerry', 'Meien', 'Yunxin', 'Chenan', '公費'];
   const SPLIT_N = 4;
@@ -1604,8 +1786,119 @@
     document.body.style.overflow = '';
   }
 
+  /* ☕ 日本星巴克冬季點餐圖卡狀態與渲染 */
+  let sbuxSize = 'tall';
+  let sbuxMode = 'togo';
+  let activeSbuxId = null;
+
+  function buildSbuxOrderJa(d) {
+    const sz = STARBUCKS_SIZES.find((s) => s.id === sbuxSize) || STARBUCKS_SIZES[1];
+    const md = STARBUCKS_MODES.find((m) => m.id === sbuxMode) || STARBUCKS_MODES[0];
+    const customList = d.customs.map((c) => c.ja.replace(/（.*?）/g, '')).join('、');
+    return `${md.spoken}、${d.tempJa}の${d.jaBase}、${sz.ja}でお願いします。カスタマイズは、${customList}でお願いします。`;
+  }
+
+  function renderSbuxSelectors(sizeContainerId, modeContainerId) {
+    const szEl = $(sizeContainerId);
+    const mdEl = $(modeContainerId);
+    if (szEl) {
+      szEl.innerHTML = STARBUCKS_SIZES.map((s) => {
+        const on = s.id === sbuxSize;
+        return `<button type="button" class="sbuxSizeBtn px-3 py-1.5 rounded-xl text-xs md:text-sm font-extrabold border-2 transition-all ${on ? 'bg-[#00704A] text-white border-[#00704A] shadow-sm' : 'bg-white text-ink border-line hover:border-[#00704A]'}" data-size="${s.id}">${esc(s.label)}</button>`;
+      }).join('');
+    }
+    if (mdEl) {
+      mdEl.innerHTML = STARBUCKS_MODES.map((m) => {
+        const on = m.id === sbuxMode;
+        return `<button type="button" class="sbuxModeBtn px-3 py-1.5 rounded-xl text-xs md:text-sm font-extrabold border-2 transition-all ${on ? 'bg-vermilion text-white border-vermilion shadow-sm' : 'bg-white text-ink border-line hover:border-vermilion'}" data-mode="${m.id}">${esc(m.label)}</button>`;
+      }).join('');
+    }
+  }
+
+  function renderStarbucksCards() {
+    renderSbuxSelectors('sbuxSizeBtns', 'sbuxModeBtns');
+    const listEl = $('sbuxCardList');
+    if (!listEl) return;
+    const sz = STARBUCKS_SIZES.find((s) => s.id === sbuxSize) || STARBUCKS_SIZES[1];
+    listEl.innerHTML = STARBUCKS_WINTER_MENU.map((d, idx) => {
+      const estPrice = d.tallPrice + sz.delta + d.extraCost;
+      return `<article class="sbuxCard rounded-3xl border-2 border-[#00704A]/35 bg-white p-4 md:p-5 shadow-sm hover:border-[#00704A] transition-colors space-y-3.5" data-id="${d.id}">
+        <div class="flex items-start gap-3.5 md:gap-5">
+          <div class="w-24 h-28 md:w-28 md:h-32 shrink-0 rounded-2xl border-2 border-line p-1.5 flex items-center justify-center cursor-pointer sbuxZoomTrigger" data-id="${d.id}" style="background:${d.palette.bg}">
+            ${buildSbuxCupSvg(d.palette, `card_${idx}`)}
+          </div>
+          <div class="min-w-0 flex-1 space-y-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] md:text-xs font-black px-2.5 py-0.5 rounded-full border ${d.badgeCls}">${esc(d.badge)}</span>
+              <span class="text-xs md:text-sm font-mono font-black text-[#00704A]">${esc(sz.label)} 約 ¥${estPrice}</span>
+            </div>
+            <h3 class="font-black text-lg md:text-xl text-ink leading-snug cursor-pointer sbuxZoomTrigger" data-id="${d.id}">${idx + 1}. ${esc(d.zhTitle)}</h3>
+            <p class="text-xs md:text-sm font-extrabold text-slate-500">🇯🇵 ${esc(d.jaBase)}（${esc(d.tempJa)}）</p>
+            <p class="text-xs md:text-sm font-medium text-slate-700 leading-relaxed">${esc(d.desc)}</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-cream/55 border border-line p-3 space-y-1.5">
+          <p class="text-[11px] md:text-xs font-black text-[#00704A]">✨ 客製化配方（${esc(d.extraLabel)}）</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            ${d.customs.map((c) => `<div class="rounded-xl bg-white border border-line px-2.5 py-1.5 flex sm:flex-col justify-between gap-1">
+              <span class="text-xs font-black text-ink leading-snug">${esc(c.ja)}</span>
+              <div class="flex items-center justify-between gap-1.5 shrink-0">
+                <span class="text-[11px] font-bold text-slate-500">${esc(c.zh)}</span>
+                <span class="text-[11px] font-black px-1.5 py-0.5 rounded-md ${c.price === '免費' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">${esc(c.price)}</span>
+              </div>
+            </div>`).join('')}
+          </div>
+          <p class="text-[11px] md:text-xs font-bold text-slate-500 pt-0.5">💡 ${esc(d.tip)}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" class="sbuxZoomTrigger tap rounded-2xl bg-[#00704A] hover:bg-[#00583A] text-white font-black text-sm md:text-base flex items-center justify-center gap-1.5 shadow-sm" data-id="${d.id}">🔍 出示點餐圖卡</button>
+          <button type="button" class="sbuxSpeakBtn tap rounded-2xl bg-rose-50 border-2 border-rose-200 hover:bg-rose-100 text-vermilion font-black text-sm md:text-base flex items-center justify-center gap-1.5 shadow-sm" data-id="${d.id}">🔊 唸給店員聽</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function renderSbuxModalContent() {
+    const d = STARBUCKS_WINTER_MENU.find((x) => x.id === activeSbuxId);
+    if (!d) return;
+    const sz = STARBUCKS_SIZES.find((s) => s.id === sbuxSize) || STARBUCKS_SIZES[1];
+    const md = STARBUCKS_MODES.find((m) => m.id === sbuxMode) || STARBUCKS_MODES[0];
+    $('sbuxModalSvg').innerHTML = buildSbuxCupSvg(d.palette, `modal_${d.id}`);
+    $('sbuxModalSvg').style.background = d.palette.bg;
+    $('sbuxModalMeta').innerHTML = `
+      <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 font-black text-xs md:text-sm">🔥 ${esc(d.tempJa)} (HOT)</span>
+      <span class="px-2.5 py-1 rounded-full bg-[#00704A] text-white font-black text-xs md:text-sm">${esc(sz.ja)}</span>
+      <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs md:text-sm">${esc(md.ja)}</span>
+    `;
+    $('sbuxModalJaName').textContent = d.jaBase;
+    $('sbuxModalZhName').textContent = `${d.zhTitle}（約 ¥${d.tallPrice + sz.delta + d.extraCost}）`;
+    $('sbuxModalCustoms').innerHTML = d.customs.map((c) => `<li class="rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <p class="font-sans font-black text-lg md:text-2xl text-ink leading-snug">✓ ${esc(c.ja)}</p>
+        <p class="text-xs md:text-sm font-bold text-slate-500">${esc(c.zh)}</p>
+      </div>
+      <span class="shrink-0 text-xs md:text-sm font-black px-2.5 py-1 rounded-full ${c.price === '免費' ? 'bg-white text-emerald-700 border border-emerald-200' : 'bg-amber-100 text-amber-900'}">${esc(c.price)}</span>
+    </li>`).join('');
+    $('sbuxModalFullJa').textContent = buildSbuxOrderJa(d);
+    renderSbuxSelectors('sbuxModalSizeBtns', 'sbuxModalModeBtns');
+  }
+
+  function openSbuxModal(id) {
+    activeSbuxId = id;
+    renderSbuxModalContent();
+    $('sbuxModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSbuxModal() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    $('sbuxModal').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
   function renderSos() {
     renderPhraseCards();
+    renderStarbucksCards();
     $('insName').value = state.ins.name || ''; $('insPhone').value = state.ins.phone || '';
     updateInsCall();
     const defaultSosOpen = !isMobileView();
@@ -1623,6 +1916,53 @@
     a.href = p ? 'tel:' + p : '#'; a.classList.toggle('opacity-50', !p); a.classList.toggle('pointer-events-none', !p);
   }
   function bindSos() {
+    const jumpSbux = $('jumpSbuxBtn');
+    if (jumpSbux) {
+      jumpSbux.addEventListener('click', () => {
+        const el = $('starbucksSectionCard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    const handleSbuxToggle = (e) => {
+      const szBtn = e.target.closest('.sbuxSizeBtn');
+      if (szBtn) {
+        sbuxSize = szBtn.dataset.size;
+        renderStarbucksCards();
+        if (activeSbuxId && !$('sbuxModal').classList.contains('hidden')) renderSbuxModalContent();
+        return;
+      }
+      const mdBtn = e.target.closest('.sbuxModeBtn');
+      if (mdBtn) {
+        sbuxMode = mdBtn.dataset.mode;
+        renderStarbucksCards();
+        if (activeSbuxId && !$('sbuxModal').classList.contains('hidden')) renderSbuxModalContent();
+      }
+    };
+    $('starbucksSectionCard').addEventListener('click', (e) => {
+      handleSbuxToggle(e);
+      const spk = e.target.closest('.sbuxSpeakBtn');
+      if (spk) {
+        const d = STARBUCKS_WINTER_MENU.find((x) => x.id === spk.dataset.id);
+        if (d) { const txt = buildSbuxOrderJa(d); speakText(txt, 'ja-JP'); copyText(txt); }
+        return;
+      }
+      const zm = e.target.closest('.sbuxZoomTrigger');
+      if (zm) { openSbuxModal(zm.dataset.id); }
+    });
+    $('sbuxModal').addEventListener('click', handleSbuxToggle);
+    $('sbuxModalClose').addEventListener('click', closeSbuxModal);
+    $('sbuxModalDone').addEventListener('click', closeSbuxModal);
+    $('sbuxModalSpeak').addEventListener('click', () => {
+      const d = STARBUCKS_WINTER_MENU.find((x) => x.id === activeSbuxId);
+      if (d) speakText(buildSbuxOrderJa(d), 'ja-JP');
+    });
+    $('sbuxModalCopy').addEventListener('click', () => {
+      const d = STARBUCKS_WINTER_MENU.find((x) => x.id === activeSbuxId);
+      if (d) copyText(buildSbuxOrderJa(d));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closePhraseModal(); closeSbuxModal(); }
+    });
 
     $('phraseCatTabs').addEventListener('click', (e) => {
       const b = e.target.closest('.phrCatBtn');
@@ -1725,7 +2065,7 @@
   function removeNetlifyBadge() {
     const cleanExtra = () => {
       document.querySelectorAll('html > *:not(head):not(body)').forEach((el) => el.remove());
-      document.querySelectorAll('body > *:not(header):not(nav):not(main):not(#hotelFab):not(#driverModal):not(#phraseModal):not(#toast):not(script):not(style)').forEach((el) => el.remove());
+      document.querySelectorAll('body > *:not(header):not(nav):not(main):not(#hotelFab):not(#driverModal):not(#phraseModal):not(#sbuxModal):not(#toast):not(script):not(style)').forEach((el) => el.remove());
       document.querySelectorAll('a[href*="netlify" i], [id*="netlify" i], [class*="netlify" i], iframe[src*="netlify" i]').forEach((el) => el.remove());
     };
     cleanExtra();
