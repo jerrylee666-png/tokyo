@@ -255,26 +255,16 @@
         </div>
       </div>
 
-      <!-- ☕ 日本星巴克冬季特製點餐圖卡 -->
+      <!-- ☕ 日本星巴克冬季特製點餐圖卡（極簡版） -->
       <div id="starbucksSectionCard" class="paper-card rounded-3xl overflow-hidden border-[#00704A]/40">
-        <div class="px-4 py-3.5 md:px-6 md:py-4 bg-[#00704A] text-white border-b-2 border-[#00583A] flex items-center justify-between gap-2 flex-wrap">
-          <div class="min-w-0">
-            <p class="text-[11px] md:text-xs font-extrabold tracking-widest uppercase text-emerald-200">STARBUCKS JAPAN ・ WINTER CUSTOM</p>
-            <h2 class="font-black text-lg md:text-2xl leading-snug">☕ 日本星巴克冬季特製圖卡</h2>
-            <p class="text-xs md:text-sm font-bold text-emerald-100 mt-0.5">3 款冬天必點暖心客製熱飲，點圖卡放大直接出示給店員！</p>
+        <div class="px-4 py-3 md:px-6 md:py-3.5 bg-[#00704A] text-white flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-black text-lg md:text-2xl leading-snug">☕ 日本星巴克冬季點餐圖卡</h2>
+            <p class="text-xs md:text-sm font-bold text-emerald-100">點卡片直接放大出示給店員看</p>
           </div>
-          <span class="shrink-0 text-xs md:text-sm font-black px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white">❄️ 冬季推薦 3 選</span>
+          <span class="shrink-0 text-xs font-black px-2.5 py-1 rounded-full bg-white/15 text-white">❄️ 3 選</span>
         </div>
-        <div class="p-3.5 md:p-6 space-y-4 bg-gradient-to-b from-emerald-50/40 to-white">
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-cream/70 border-2 border-line px-3.5 py-2.5">
-            <div class="flex items-center gap-1.5 flex-wrap" id="sbuxSizeBtns" role="group" aria-label="選擇杯型"></div>
-            <div class="flex items-center gap-1.5" id="sbuxModeBtns" role="group" aria-label="內用或外帶"></div>
-          </div>
-          <div id="sbuxCardList" class="space-y-4"></div>
-          <p class="text-xs md:text-sm font-bold text-slate-500 bg-emerald-50/80 border border-emerald-200 rounded-2xl px-3.5 py-2.5 leading-relaxed">
-            💡 <strong>行程順路門市</strong>：晴空街道 Solamachi（1F / 6F）、東京車站、池袋太陽城、成田機場 T2 均有門市；日本外帶稅率 8%、內用 10%，小朋友另可點低溫不燙口的「キッズ ココア（兒童熱可可）」。
-          </p>
-        </div>
+        <div id="sbuxCardList" class="p-3.5 md:p-5 space-y-2.5 bg-white"></div>
       </div>
 
       <div class="rounded-3xl bg-rose-50 border-2 border-rose-200 p-5 md:p-6 space-y-3.5 shadow-sm">
@@ -387,44 +377,31 @@
 
   <!-- 全螢幕日本星巴克點餐圖卡（出示給店員看） -->
   <div id="sbuxModal" class="fixed inset-0 z-50 hidden bg-paper overflow-y-auto font-sans" role="dialog" aria-modal="true" aria-label="日本星巴克點餐大字卡">
-    <div class="max-w-xl md:max-w-2xl mx-auto min-h-full px-5 py-6 flex flex-col gap-4">
+    <div class="max-w-lg mx-auto min-h-full px-5 py-6 flex flex-col gap-4">
       <div class="flex items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00704A] text-white font-black text-sm md:text-base shadow-sm">☕ STARBUCKS 點餐卡（Order Card）</span>
-        <button id="sbuxModalClose" type="button" aria-label="關閉" class="w-12 h-12 rounded-full bg-white border-2 border-line text-2xl font-black leading-none shadow-sm">×</button>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#00704A] text-white font-black text-sm">☕ 星巴克點餐卡</span>
+        <button id="sbuxModalClose" type="button" aria-label="關閉" class="w-11 h-11 rounded-full bg-white border-2 border-line text-2xl font-black leading-none shadow-sm">×</button>
       </div>
-      <div class="paper-card rounded-3xl p-4 text-center space-y-1 bg-emerald-50/70 border-[#00704A]/40">
-        <p class="text-lg md:text-xl font-black text-ink">すみません、こちらをお願いします。</p>
-        <p class="text-xs md:text-sm font-bold text-slate-600">不好意思，麻煩幫我點這一杯。</p>
-      </div>
-      <div class="paper-card rounded-3xl p-5 md:p-7 border-2 border-[#00704A] space-y-4">
-        <div class="flex flex-col sm:flex-row items-center gap-4">
-          <div id="sbuxModalSvg" class="w-28 h-32 shrink-0 flex items-center justify-center rounded-2xl bg-cream/60 border border-line p-2"></div>
-          <div class="text-center sm:text-left min-w-0 flex-1 space-y-1.5">
-            <div id="sbuxModalMeta" class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5"></div>
-            <p id="sbuxModalJaName" class="font-sans font-black text-2xl md:text-4xl leading-snug text-ink break-words"></p>
-            <p id="sbuxModalZhName" class="font-sans font-extrabold text-base md:text-lg text-[#00704A]"></p>
+      <div class="paper-card rounded-3xl p-5 md:p-6 border-2 border-[#00704A] space-y-4">
+        <p class="text-center text-sm md:text-base font-extrabold text-slate-500">すみません、こちらをお願いします。</p>
+        <div class="flex items-center gap-4">
+          <div id="sbuxModalSvg" class="w-20 h-24 shrink-0 flex items-center justify-center rounded-2xl border border-line p-1.5"></div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <p id="sbuxModalMeta" class="text-xs md:text-sm font-black text-[#00704A]"></p>
+            <p id="sbuxModalJaName" class="font-sans font-black text-2xl md:text-3xl leading-snug text-ink break-words"></p>
+            <p id="sbuxModalZhName" class="text-xs md:text-sm font-bold text-slate-500"></p>
           </div>
         </div>
         <hr class="border-t-2 border-dashed border-line">
-        <div class="space-y-2">
-          <p class="text-xs md:text-sm font-black tracking-wider text-slate-500">カスタマイズ（客製化明細）</p>
-          <ul id="sbuxModalCustoms" class="space-y-2"></ul>
-        </div>
-        <div class="rounded-2xl bg-cream/70 border border-line p-3.5 space-y-1.5">
-          <p class="text-xs font-extrabold text-slate-500">🇯🇵 完整點餐日文</p>
-          <p id="sbuxModalFullJa" class="font-sans font-black text-base md:text-xl text-ink leading-relaxed break-words"></p>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div class="flex items-center gap-1.5 flex-wrap" id="sbuxModalSizeBtns"></div>
-          <div class="flex items-center gap-1.5" id="sbuxModalModeBtns"></div>
+        <ul id="sbuxModalCustoms" class="space-y-2.5"></ul>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line">
+          <div class="flex items-center gap-1" id="sbuxModalSizeBtns"></div>
+          <div class="flex items-center gap-1" id="sbuxModalModeBtns"></div>
         </div>
       </div>
-      <div class="mt-auto grid gap-3">
-        <button id="sbuxModalSpeak" type="button" class="tap py-4 rounded-2xl bg-[#00704A] hover:bg-[#00583A] text-white font-black text-lg md:text-xl shadow-sm flex items-center justify-center gap-2">🔊 播放日語點餐（給店員聽）</button>
-        <div class="grid grid-cols-2 gap-3">
-          <button id="sbuxModalCopy" type="button" class="tap rounded-2xl border-2 border-line bg-white font-extrabold text-base md:text-lg">📋 複製點餐日文</button>
-          <button id="sbuxModalDone" type="button" class="tap rounded-2xl bg-ink text-white font-extrabold text-base md:text-lg">✓ 完成關閉</button>
-        </div>
+      <div class="mt-auto grid grid-cols-2 gap-3">
+        <button id="sbuxModalSpeak" type="button" class="tap py-3.5 rounded-2xl bg-[#00704A] hover:bg-[#00583A] text-white font-black text-base md:text-lg shadow-sm">🔊 播放日語</button>
+        <button id="sbuxModalDone" type="button" class="tap py-3.5 rounded-2xl bg-ink text-white font-black text-base md:text-lg">✓ 關閉</button>
       </div>
     </div>
   </div>
@@ -472,7 +449,7 @@
             { name: '首選 A：六厘舍 沾麵（Solamachi 6F）', detail: 'Tabelog 3.56。必吃濃厚魚介沾麵配熱高湯驅寒（全家約 5,000 JPY）。', q: '六厘舍 東京スカイツリータウン・ソラマチ店' },
             { name: '首選 B：銀座天龍 煎餃（Solamachi 6F）', detail: 'Tabelog 3.50。必吃 15cm 巨無霸爆汁煎餃配炒飯（全家約 6,500 JPY）。', q: '銀座天龍 東京スカイツリータウン・ソラマチ店' },
             { name: '首選 C：宮武讚岐烏龍麵（Solamachi 3F）', detail: 'Tabelog 3.35。必吃柴魚清湯烏龍配現炸天婦羅（全家約 3,800 JPY）。', q: '宮武讃岐うどん 東京スカイツリータウン・ソラマチ店' }
-          ], notes: ['現場依全家胃口 3 選 1，吃完無縫順路採買 LIFE 超市。', '季節限定活動：晴空街道正值「冬之草莓祭（Strawberry Fair）」，商場甜點櫃位推出產地直送草莓芭菲與甜點，可買回房享用！'], photo: '2x 模式俯拍熱騰騰沾麵或爆汁煎餃特寫。' },
+          ], notes: ['現場依全家胃口 3 選 1，吃完無縫順路採買 LIFE 超市。', '免費夜景暖身：飯後可順搭高層電梯上 Solamachi 30F / 31F 免費觀景窗眺望東京鐵塔方向高空夜景（營業至 23:00，免排隊），回房前順看晴空塔夜間點燈（至 24:00）！', '季節限定活動：晴空街道正值「冬之草莓祭（Strawberry Fair）」，商場甜點櫃位推出產地直送草莓芭菲與甜點，可買回房享用！'], photo: '2x 模式俯拍熱騰騰沾麵或爆汁煎餃特寫。' },
         { time: '21:00–21:45', title: 'LIFE 超市 押上站前店', cat: '購物', cost: '採買約 3,000 JPY', transport: '步行 3 分（飯店對面）', hours: 'B1F/1F 營業至 24:00', q: 'ライフ 押上駅前店', ja: 'ライフ 押上駅前店', addr: '東京都墨田区押上1丁目10-3', web: 'https://www.lifecorp.jp/',
           notes: [
             '必買：當季日本草莓、特選純濃鮮乳、明日包車零食點心與優格。',
@@ -536,7 +513,7 @@
     {
       day: 3, date: '2027-01-31', weekday: '日',
       title: '林蔭神宮、增上寺節分祭前瞻、寶可夢 DX ＆ 丸之內香檳金點燈',
-      highlight: '明治神宮森林 ➔ 芝公園增上寺拍鐵塔 ➔ 鐵塔展望台午餐 ➔ 日本橋寶可夢 DX ➔ 丸之內紅磚夜景 ➔ 一番街流行伴手禮掃貨 ➔ 名店晚餐',
+      highlight: '明治神宮森林 ➔ 芝公園增上寺拍鐵塔 ➔ 鐵塔展望台午餐 ➔ 日本橋寶可夢 DX ➔ 丸之內紅磚夜景 ＆ KITTE 6F 屋頂庭園 ➔ 一番街流行伴手禮掃貨 ➔ 名店晚餐',
       weather: '東京約 3–11°C。明治神宮碎石參道長，請穿好走的健走鞋；展望台風大加一件外套。（出發前請查最新預報）',
       pass: '今日多線轉乘（半藏門／千代田／日比谷／淺草／銀座線），建議全程刷 Suica / PASMO；東京鐵塔展望台已購 Klook 電子票。',
       lastTrain: '明治神宮 2 月份約 16:50 閉門；東京站 ➔ 押上約 20 分，預計 20:25 返抵。',
@@ -570,9 +547,12 @@
             '必玩必買：等身大卡比獸＋皮卡丘＋夢幻迎賓雕像；買東京 DX 限定江戶消防火消皮卡丘與日本和菓子禮盒。',
             '購物提示：日本橋高島屋 S.C. 採「百貨統一退稅」或「專櫃現折免稅」模式，結帳時先確認收銀機是否直接扣除 10% 消費稅；高島屋對外國旅客常態提供 95 折 Hello Kitty 貴賓卡（高島屋免稅服務台領取），但在寶可夢中心通常除外不適用，需以店家現場公告為準。'
           ], photo: '孩子站在圓滾滾卡比獸大肚子前張開雙臂合影；觸控圖鑑螢幕前捕捉操作的生動側影。' },
-        { time: '16:30–17:35', title: '東京車站（丸之內廣場點燈 ＆ 香檳金燈海）', cat: '景點', cost: '免費', transport: '步行約 10 分（或搭銀座線轉乘）', hours: '廣場全天開放（日落後點燈至 24:00）', q: '東京駅 丸の内駅舎', ja: '東京駅 丸の内駅舎', addr: '東京都千代田区丸の内1-9-1', web: 'https://www.jreast.co.jp/estation/stations/1039.html',
-          notes: ['必玩必看：欣賞 17:05 日落時分百年巴洛克紅磚車站打燈夜景；進挑高圓頂大廳抬頭看十二生肖浮雕徽章。', '時間合理化：冬季 17:05 日落，16:30 抵達先拍夕陽餘暉，17:00 準時迎接紅磚車站與丸之內仲通り香檳金百萬燈海同時亮起！',
-            '季節限定活動：轉進站旁的丸之內仲通り（Marunouchi Street），超過 300 棵林蔭大道行道樹掛滿上百萬顆「丸之內專屬香檳金」LED 璀璨燈海，漫步其中極度浪漫！'], photo: '站前白色廣場地面微水窪拍出紅磚倒影，全家站在廣場中軸線以夜景模式合影；大廳中心仰頭 90 度拍八角穹頂金黃細節。' },
+        { time: '16:30–17:35', title: '東京車站（丸之內廣場點燈、香檳金燈海 ＆ KITTE 6F 免費屋頂庭園）', cat: '景點', cost: '免費', transport: '步行約 10 分（或搭銀座線轉乘）', hours: '廣場點燈至 24:00；KITTE 6F 屋頂庭園免費至 22:00', q: 'KITTE丸の内', ja: '東京駅 丸の内駅舎 / KITTEガーデン', addr: '東京都千代田区丸の内2-7-2（KITTE 6F）', web: 'https://www.jreast.co.jp/estation/stations/1039.html',
+          notes: [
+            '必玩必看：欣賞 17:05 日落時分百年巴洛克紅磚車站打燈夜景；進挑高圓頂大廳抬頭看十二生肖浮雕徽章。',
+            '免費絕景加碼：順路進丸之內南口對面「KITTE 6F 屋頂庭園（KITTE Garden）」（免費至 22:00，就在根室花丸樓上），高角度俯瞰紅磚車站全景與新幹線列車燈河（備選：新丸之內大廈 7F 露天陽台）。',
+            '季節限定活動：轉進站旁的丸之內仲通り（Marunouchi Street），超過 300 棵林蔭大道行道樹掛滿上百萬顆「丸之內專屬香檳金」LED 璀璨燈海，漫步其中極度浪漫！'
+          ], photo: '站前白色廣場拍紅磚倒影，再上 KITTE 6F 屋頂庭園俯拍整座東京車站＋新幹線軌道燈河。' },
         { time: '17:40–18:50', title: '★ 東京車站一番街 ＆ 大丸百貨流行伴手禮掃貨', cat: '購物', cost: '伴手禮採買自理', transport: '東京站地下 1F / 大丸 1F', hours: '伴手禮街至 20:30；大丸百貨至 20:00（部分店舖至 20:00）', q: '東京駅一番街', ja: '東京駅一番街', addr: '東京都千代田区丸の内1-9-1 東京駅八重洲口地下1F', web: 'https://www.google.com/search?q=%E6%9D%B1%E4%BA%AC%E9%A7%85%E4%B8%80%E7%95%AA%E8%A1%97+%E5%85%AC%E5%BC%8F',
           options: [
             { name: '1. N.Y.C. SAND（大丸 1F）', detail: '招牌焦糖夾心餅乾（N.Y. Caramel Sand），濃郁焦糖爆漿拉絲，送禮天花板；常態排隊約 15～25 分鐘，隊伍常在百貨外走廊，認明舉牌「最後尾」工作人員入列。', q: 'N.Y.C.SAND 東京駅 大丸' },
@@ -590,7 +570,7 @@
             { name: '首選 A：極味や（極味屋）漢堡排（一番街）', detail: '鐵板現煎半熟黑毛和牛漢堡排（約 7,500 JPY）。', q: '極味や 東京駅' },
             { name: '首選 B：斑鳩（Ikaruga）東京拉麵街', detail: '濃厚豚骨魚介雙湯頭配炙燒叉燒（約 4,800 JPY）。', q: '斑鳩 東京ラーメンストリート' },
             { name: '首選 C：根室花丸 壽司（KITTE 5F）', detail: '北海道空運花咲蟹湯與厚切生干貝（約 7,000 JPY）。', q: '根室花まる KITTE丸の内' }
-          ], notes: ['現場依胃口 3 選 1，用餐完畢直接在東京站搭車直達飯店。'], photo: '拍極味屋小鐵板炙烤滋滋作響冒白煙特寫；或在 KITTE 5F 露天中庭順道拍車站夜景。' },
+          ], notes: ['現場依胃口 3 選 1（若選 KITTE 5F 根室花丸，餐後搭一層樓上 6F KITTE Garden 再看 10 分鐘免費車站夜景超順路！），用餐完畢直接在東京站搭車直達飯店。'], photo: '拍極味屋小鐵板炙烤滋滋作響冒白煙特寫；或餐後直上 KITTE 6F 屋頂庭園拍車站夜景。' },
         { time: '20:05–20:25', title: '東京車站 ➔ 返抵 KOKO HOTEL', cat: '住宿', cost: '地鐵約 800 JPY / 全家', transport: 'JR 總武快速轉半藏門線（約 20 分）', hours: '-', q: HOTEL.q, ja: HOTEL.ja, addr: HOTEL.addr, web: HOTEL.web,
           notes: ['從東京站快速回到押上，直接回房卸貨整理休息。'] }
       ]
@@ -691,9 +671,9 @@
         { time: '17:30–18:35', title: '★ 東京晴空塔 (Skytree 天望甲板・已購 17:30 票)', cat: '景點', cost: 'Klook 已付款（2 大 2 小）', transport: '晴空塔 4F 入口進入', hours: '10:00–21:00（最後入場 20:00）', q: '東京スカイツリー', ja: '東京スカイツリー', addr: '東京都墨田区押上1-1-2', web: 'https://www.tokyo-skytree.jp/cn_t/',
           notes: [
             '已購指定入場票：Klook 2027/02/02 17:30 天望甲板（350m）門票 4 張，請確保手機網路穩定並持憑證直接入場。',
-            '精準卡位：17:30 登塔正好迎上日落後的絕美藍調時刻轉為繁星般的東京百萬夜景；挑戰 340F 強化玻璃地板。',
+            '精準卡位：當日日落約 17:09，上塔立刻先衝西南西方向搶拍 17:40–17:50 藍調餘暉富士山剪影＋紅東京鐵塔，18:00 後轉東京百萬夜景並挑戰 340F 強化玻璃地板（鏡頭貼玻璃＋外套擋光防反光）。',
             '購物提示：345F 晴空塔官方禮品店販售限定版「Sorakara-chan 模型吊飾」與「晴空塔金屬浮雕隨身鏡」，天望甲板限定商品只有持展望台門票在塔上商店才能買到，下樓至 1F 商店無販售。'
-          ], photo: '17:35 把握深藍天空藍調時刻合影，接著調至夜景模式貼緊玻璃拍金色車流百萬夜景全家福。' },
+          ], photo: '17:40 先拍西南西方向藍調富士山剪影與紅鐵塔，18:00 後鏡頭貼緊玻璃＋外套擋光拍無反光百萬夜景。' },
         { time: '18:40–19:50', title: '【晚餐】押上周邊人氣名店（現場 3 選 1）', cat: '美食', cost: '約 4,500–7,800 JPY（控制在 8,000 內）', transport: '晴空街道 / 押上站前步行 4～5 分', hours: '各店至 22:00/23:00', q: 'Tokyo Solamachi', ja: '東京ソラマチ', addr: SOLAMACHI_ADDR, web: 'https://www.tokyo-solamachi.jp/',
           options: [
             { name: '首選 A：前川 鰻魚飯（Solamachi 7F）', detail: '淺草百年老舖備長炭烤鰻魚（精選吃約 7,500–8,000 JPY）。', q: '前川 東京スカイツリータウン・ソラマチ店' },
@@ -705,7 +685,7 @@
             { name: '1. 東京芭娜娜（Tokyo Banana）', detail: '晴空塔限定海獺款（抱著咖啡牛奶瓶）與 Chiikawa（吉伊卡哇）聯名香蕉布丁蛋糕。海獺款與聯名蛋糕常有晚間售罄情況，見現貨直接結帳。', q: '東京ばな奈 東京スカイツリータウン・ソラマチ' },
             { name: '2. Sugar Butter Sand Tree', detail: '砂糖奶油樹白巧夾心脆餅（晴空塔限定提盒，送辦公室首選）。', q: 'シュガーバターサンドの木 東京スカイツリータウン・ソラマチ' },
             { name: '3. 東京牛奶起司工房', detail: '海鹽卡門貝爾起司夾心餅乾。', q: '東京牛乳チーズ工房 ソラマチ' }
-          ], notes: ['下樓即買、直接回房打包：晴空塔 2F 伴手禮專區店舖可合併計算免稅，滿 5,500 JPY 出示護照辦理。', '購物提示：對面松本清補齊家庭常備藥；藥品以透明密封袋封裝，離境前不可拆封。', '彈性備案：若體力極佳，可搭半藏門線 3 分鐘至錦糸町逛全東京最大 DAISO 旗艦館（Arcakit 7F，最晚 20:15 入館）；若想休息則留在晴空塔，對面松本清補齊常備藥即回房打包。'], photo: '在飯店街角或陽台，抬頭將整座打著璀璨亮燈的晴空塔與家人一同框入合影。' }
+          ], notes: ['下樓即買、直接回房打包：晴空塔 2F 伴手禮專區店舖可合併計算免稅，滿 5,500 JPY 出示護照辦理；回飯店前體力夠可順散步 3 分鐘至十間橋拍「夜間逆晴空塔」倒影！', '購物提示：對面松本清補齊家庭常備藥；藥品以透明密封袋封裝，離境前不可拆封。', '彈性備案：若體力極佳，可搭半藏門線 3 分鐘至錦糸町逛全東京最大 DAISO 旗艦館（Arcakit 7F，最晚 20:15 入館）；若想休息則留在晴空塔，對面松本清補齊常備藥即回房打包。'], photo: '在飯店街角或十間橋，拍夜間璀璨點燈的「逆晴空塔」水面倒影，與 Day 6 早上的白天版湊成日夜對照照。' }
       ]
     },
     {
@@ -1786,7 +1766,7 @@
     document.body.style.overflow = '';
   }
 
-  /* ☕ 日本星巴克冬季點餐圖卡狀態與渲染 */
+  /* ☕ 日本星巴克冬季點餐圖卡狀態與渲染（極簡版） */
   let sbuxSize = 'tall';
   let sbuxMode = 'togo';
   let activeSbuxId = null;
@@ -1795,7 +1775,7 @@
     const sz = STARBUCKS_SIZES.find((s) => s.id === sbuxSize) || STARBUCKS_SIZES[1];
     const md = STARBUCKS_MODES.find((m) => m.id === sbuxMode) || STARBUCKS_MODES[0];
     const customList = d.customs.map((c) => c.ja.replace(/（.*?）/g, '')).join('、');
-    return `${md.spoken}、${d.tempJa}の${d.jaBase}、${sz.ja}でお願いします。カスタマイズは、${customList}でお願いします。`;
+    return `${md.spoken}、${d.tempJa}の${d.jaBase}、${sz.ja}でお願いします。${customList}でお願いします。`;
   }
 
   function renderSbuxSelectors(sizeContainerId, modeContainerId) {
@@ -1804,56 +1784,37 @@
     if (szEl) {
       szEl.innerHTML = STARBUCKS_SIZES.map((s) => {
         const on = s.id === sbuxSize;
-        return `<button type="button" class="sbuxSizeBtn px-3 py-1.5 rounded-xl text-xs md:text-sm font-extrabold border-2 transition-all ${on ? 'bg-[#00704A] text-white border-[#00704A] shadow-sm' : 'bg-white text-ink border-line hover:border-[#00704A]'}" data-size="${s.id}">${esc(s.label)}</button>`;
+        return `<button type="button" class="sbuxSizeBtn px-2.5 py-1 rounded-lg text-xs font-extrabold border transition-all ${on ? 'bg-[#00704A] text-white border-[#00704A]' : 'bg-white text-ink border-line'}" data-size="${s.id}">${esc(s.label.split(' ')[1])}</button>`;
       }).join('');
     }
     if (mdEl) {
       mdEl.innerHTML = STARBUCKS_MODES.map((m) => {
         const on = m.id === sbuxMode;
-        return `<button type="button" class="sbuxModeBtn px-3 py-1.5 rounded-xl text-xs md:text-sm font-extrabold border-2 transition-all ${on ? 'bg-vermilion text-white border-vermilion shadow-sm' : 'bg-white text-ink border-line hover:border-vermilion'}" data-mode="${m.id}">${esc(m.label)}</button>`;
+        return `<button type="button" class="sbuxModeBtn px-2.5 py-1 rounded-lg text-xs font-extrabold border transition-all ${on ? 'bg-vermilion text-white border-vermilion' : 'bg-white text-ink border-line'}" data-mode="${m.id}">${m.id === 'togo' ? '外帶' : '內用'}</button>`;
       }).join('');
     }
   }
 
   function renderStarbucksCards() {
-    renderSbuxSelectors('sbuxSizeBtns', 'sbuxModeBtns');
     const listEl = $('sbuxCardList');
     if (!listEl) return;
     const sz = STARBUCKS_SIZES.find((s) => s.id === sbuxSize) || STARBUCKS_SIZES[1];
     listEl.innerHTML = STARBUCKS_WINTER_MENU.map((d, idx) => {
       const estPrice = d.tallPrice + sz.delta + d.extraCost;
-      return `<article class="sbuxCard rounded-3xl border-2 border-[#00704A]/35 bg-white p-4 md:p-5 shadow-sm hover:border-[#00704A] transition-colors space-y-3.5" data-id="${d.id}">
-        <div class="flex items-start gap-3.5 md:gap-5">
-          <div class="w-24 h-28 md:w-28 md:h-32 shrink-0 rounded-2xl border-2 border-line p-1.5 flex items-center justify-center cursor-pointer sbuxZoomTrigger" data-id="${d.id}" style="background:${d.palette.bg}">
-            ${buildSbuxCupSvg(d.palette, `card_${idx}`)}
-          </div>
-          <div class="min-w-0 flex-1 space-y-1.5">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[11px] md:text-xs font-black px-2.5 py-0.5 rounded-full border ${d.badgeCls}">${esc(d.badge)}</span>
-              <span class="text-xs md:text-sm font-mono font-black text-[#00704A]">${esc(sz.label)} 約 ¥${estPrice}</span>
-            </div>
-            <h3 class="font-black text-lg md:text-xl text-ink leading-snug cursor-pointer sbuxZoomTrigger" data-id="${d.id}">${idx + 1}. ${esc(d.zhTitle)}</h3>
-            <p class="text-xs md:text-sm font-extrabold text-slate-500">🇯🇵 ${esc(d.jaBase)}（${esc(d.tempJa)}）</p>
-            <p class="text-xs md:text-sm font-medium text-slate-700 leading-relaxed">${esc(d.desc)}</p>
-          </div>
+      const summary = d.customs.map((c) => c.zh.replace(/（.*?）/g, '')).join('・');
+      return `<article class="sbuxZoomTrigger rounded-2xl border-2 border-line hover:border-[#00704A] bg-cream/30 hover:bg-emerald-50/40 p-3 md:p-3.5 flex items-center gap-3 transition-colors cursor-pointer" data-id="${d.id}">
+        <div class="w-16 h-20 shrink-0 rounded-xl border border-line p-1 flex items-center justify-center" style="background:${d.palette.bg}">
+          ${buildSbuxCupSvg(d.palette, `card_${idx}`)}
         </div>
-        <div class="rounded-2xl bg-cream/55 border border-line p-3 space-y-1.5">
-          <p class="text-[11px] md:text-xs font-black text-[#00704A]">✨ 客製化配方（${esc(d.extraLabel)}）</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-            ${d.customs.map((c) => `<div class="rounded-xl bg-white border border-line px-2.5 py-1.5 flex sm:flex-col justify-between gap-1">
-              <span class="text-xs font-black text-ink leading-snug">${esc(c.ja)}</span>
-              <div class="flex items-center justify-between gap-1.5 shrink-0">
-                <span class="text-[11px] font-bold text-slate-500">${esc(c.zh)}</span>
-                <span class="text-[11px] font-black px-1.5 py-0.5 rounded-md ${c.price === '免費' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">${esc(c.price)}</span>
-              </div>
-            </div>`).join('')}
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h3 class="font-black text-base md:text-lg text-ink leading-snug">${idx + 1}. ${esc(d.zhTitle)}</h3>
+            <span class="text-xs font-mono font-black text-[#00704A]">約 ¥${estPrice}</span>
           </div>
-          <p class="text-[11px] md:text-xs font-bold text-slate-500 pt-0.5">💡 ${esc(d.tip)}</p>
+          <p class="text-xs md:text-sm font-bold text-slate-600 truncate">${esc(summary)}</p>
+          <p class="text-xs font-extrabold text-slate-400 truncate">${esc(d.jaBase)}（${esc(d.extraLabel)}）</p>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" class="sbuxZoomTrigger tap rounded-2xl bg-[#00704A] hover:bg-[#00583A] text-white font-black text-sm md:text-base flex items-center justify-center gap-1.5 shadow-sm" data-id="${d.id}">🔍 出示點餐圖卡</button>
-          <button type="button" class="sbuxSpeakBtn tap rounded-2xl bg-rose-50 border-2 border-rose-200 hover:bg-rose-100 text-vermilion font-black text-sm md:text-base flex items-center justify-center gap-1.5 shadow-sm" data-id="${d.id}">🔊 唸給店員聽</button>
-        </div>
+        <button type="button" class="sbuxSpeakBtn tap shrink-0 w-11 h-11 rounded-xl bg-white border-2 border-line hover:border-[#00704A] text-base flex items-center justify-center shadow-sm" data-id="${d.id}" aria-label="播放日語點餐">🔊</button>
       </article>`;
     }).join('');
   }
@@ -1865,21 +1826,16 @@
     const md = STARBUCKS_MODES.find((m) => m.id === sbuxMode) || STARBUCKS_MODES[0];
     $('sbuxModalSvg').innerHTML = buildSbuxCupSvg(d.palette, `modal_${d.id}`);
     $('sbuxModalSvg').style.background = d.palette.bg;
-    $('sbuxModalMeta').innerHTML = `
-      <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 font-black text-xs md:text-sm">🔥 ${esc(d.tempJa)} (HOT)</span>
-      <span class="px-2.5 py-1 rounded-full bg-[#00704A] text-white font-black text-xs md:text-sm">${esc(sz.ja)}</span>
-      <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs md:text-sm">${esc(md.ja)}</span>
-    `;
+    $('sbuxModalMeta').textContent = `🔥 ${d.tempJa} ・ ${sz.ja} ・ ${md.ja}`;
     $('sbuxModalJaName').textContent = d.jaBase;
     $('sbuxModalZhName').textContent = `${d.zhTitle}（約 ¥${d.tallPrice + sz.delta + d.extraCost}）`;
-    $('sbuxModalCustoms').innerHTML = d.customs.map((c) => `<li class="rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 px-4 py-2.5 flex items-center justify-between gap-2">
+    $('sbuxModalCustoms').innerHTML = d.customs.map((c) => `<li class="flex items-baseline justify-between gap-2">
       <div class="min-w-0">
-        <p class="font-sans font-black text-lg md:text-2xl text-ink leading-snug">✓ ${esc(c.ja)}</p>
-        <p class="text-xs md:text-sm font-bold text-slate-500">${esc(c.zh)}</p>
+        <p class="font-sans font-black text-xl md:text-2xl text-ink leading-snug">✓ ${esc(c.ja.replace(/（.*?）/g, ''))}</p>
+        <p class="text-xs font-bold text-slate-500 pl-5">${esc(c.zh)}</p>
       </div>
-      <span class="shrink-0 text-xs md:text-sm font-black px-2.5 py-1 rounded-full ${c.price === '免費' ? 'bg-white text-emerald-700 border border-emerald-200' : 'bg-amber-100 text-amber-900'}">${esc(c.price)}</span>
+      <span class="shrink-0 text-xs font-black text-[#00704A]">${esc(c.price)}</span>
     </li>`).join('');
-    $('sbuxModalFullJa').textContent = buildSbuxOrderJa(d);
     renderSbuxSelectors('sbuxModalSizeBtns', 'sbuxModalModeBtns');
   }
 
@@ -1939,9 +1895,9 @@
       }
     };
     $('starbucksSectionCard').addEventListener('click', (e) => {
-      handleSbuxToggle(e);
       const spk = e.target.closest('.sbuxSpeakBtn');
       if (spk) {
+        e.stopPropagation();
         const d = STARBUCKS_WINTER_MENU.find((x) => x.id === spk.dataset.id);
         if (d) { const txt = buildSbuxOrderJa(d); speakText(txt, 'ja-JP'); copyText(txt); }
         return;
@@ -1955,10 +1911,6 @@
     $('sbuxModalSpeak').addEventListener('click', () => {
       const d = STARBUCKS_WINTER_MENU.find((x) => x.id === activeSbuxId);
       if (d) speakText(buildSbuxOrderJa(d), 'ja-JP');
-    });
-    $('sbuxModalCopy').addEventListener('click', () => {
-      const d = STARBUCKS_WINTER_MENU.find((x) => x.id === activeSbuxId);
-      if (d) copyText(buildSbuxOrderJa(d));
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closePhraseModal(); closeSbuxModal(); }
