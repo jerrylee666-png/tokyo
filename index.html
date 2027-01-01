@@ -208,6 +208,72 @@
           <button id="importApplyBtn" type="button" class="tap w-full rounded-2xl bg-ink text-white font-extrabold text-base">套用同步</button>
         </div>
       </div>
+
+      <!-- 日本退稅新制（2026/11/1 起） -->
+      <div id="taxFreeCard" class="paper-card rounded-3xl overflow-hidden">
+        <div class="px-4 py-3.5 md:px-6 md:py-4 bg-cream/70 border-b-2 border-line flex items-center justify-between gap-2 flex-wrap">
+          <div class="min-w-0">
+            <h2 class="font-black text-xl md:text-2xl text-ink">🏷️ 日本退稅新制</h2>
+            <p class="text-xs md:text-sm font-bold text-slate-500 mt-0.5">2026/11/1 起・林氏璧整理</p>
+          </div>
+          <span class="shrink-0 text-xs md:text-sm font-extrabold px-3 py-1 rounded-full bg-white border border-line text-vermilion">先付後退</span>
+        </div>
+        <div class="p-4 md:p-6 space-y-4">
+          <div class="rounded-2xl bg-cream/85 border-2 border-line p-3.5 md:p-4 space-y-2">
+            <p class="text-xs md:text-sm font-black text-vermilion">✨ 佛系法（3 步驟快記）</p>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm md:text-base font-black text-ink">
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-line">1. 店裡辦退稅</span>
+              <span class="text-vermilion">→</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-line">2. 託運前掃護照</span>
+              <span class="text-vermilion">→</span>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-line">3. 管制區掃護照領現金</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border-2 border-line p-4 space-y-2.5">
+            <h3 class="text-sm md:text-base font-black text-ink">📋 退稅流程</h3>
+            <ol class="space-y-2 text-sm md:text-base font-medium text-slate-700 leading-relaxed">
+              <li><b class="text-ink">1. 店內結帳：</b>同店同日未稅 <span class="font-mono font-black text-ink">¥5,000</span> 以上，先付含稅價，出示護照登記。</li>
+              <li><b class="text-ink">2. 成田託運前：</b>掃護照海關確認（<span class="inline-block font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">🟢 綠燈託運</span> <span class="inline-block font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg">🔴 紅燈查貨</span>）。</li>
+              <li><b class="text-ink">3. 過安檢後：</b>領現金或回國退信用卡。</li>
+            </ol>
+            <p class="rounded-2xl bg-rose-50 border-2 border-rose-200 px-3.5 py-2.5 text-sm md:text-base font-extrabold text-rose-700">⚠️ 同一收據少一件，整張不退！</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="text-sm md:text-base font-black text-ink">💳 退稅公司／手續費</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm md:text-base">
+              <div class="rounded-2xl bg-cream/40 border-2 border-line p-3.5 space-y-1.5">
+                <p class="font-black text-ink">J-TaxRefund</p>
+                <ul class="space-y-1 text-slate-700 font-medium">
+                  <li class="flex items-center justify-between gap-2"><span>唐吉訶德 / BicCamera / 多慶屋 / 鶴羽</span><span class="shrink-0 font-mono font-black text-xs md:text-sm px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0%</span></li>
+                  <li class="flex items-center justify-between gap-2"><span>松本清</span><span class="shrink-0 font-mono font-black text-xs md:text-sm px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">0.33%</span></li>
+                  <li class="flex items-center justify-between gap-2"><span>UNIQLO / GU</span><span class="shrink-0 font-mono font-black text-xs md:text-sm px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">1%</span></li>
+                </ul>
+              </div>
+              <div class="rounded-2xl bg-cream/40 border-2 border-line p-3.5 space-y-1.5">
+                <p class="font-black text-ink">PIE VAT</p>
+                <ul class="space-y-1 text-slate-700 font-medium">
+                  <li class="flex items-center justify-between gap-2"><span>三井 Outlet / LaLaport</span><span class="shrink-0 font-mono font-black text-xs md:text-sm px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">1.5%</span></li>
+                </ul>
+              </div>
+              <div class="rounded-2xl bg-cream/40 border-2 border-line p-3.5 space-y-1.5">
+                <p class="font-black text-ink">Global Blue</p>
+                <ul class="space-y-1 text-slate-700 font-medium">
+                  <li class="flex items-center justify-between gap-2"><span>高島屋</span><span class="shrink-0 font-mono font-black text-xs md:text-sm px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">1.55%</span></li>
+                  <li class="flex items-center justify-between gap-2"><span>百貨</span><span class="shrink-0 font-mono font-black text-xs md:text-sm px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">約 2.3%</span></li>
+                </ul>
+              </div>
+              <div class="rounded-2xl bg-cream/40 border-2 border-line p-3.5 space-y-1.5">
+                <p class="font-black text-ink">JPrefund</p>
+                <ul class="space-y-1 text-slate-700 font-medium">
+                  <li class="flex items-center justify-between gap-2"><span>3COINS</span><span class="shrink-0 font-mono font-black text-xs md:text-sm px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">每筆 ¥320</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 分頁 3：清單/憑證（詳細備註與各分類細項支援摺疊） -->
